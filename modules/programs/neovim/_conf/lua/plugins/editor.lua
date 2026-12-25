@@ -32,7 +32,7 @@ return {
                         i = { "@block.inner", "@conditional.inner", "@loop.inner" },
                     }),
                     f = ai.gen_spec.treesitter({ a = "@function.outer", i = "@function.inner" }), -- function
-                    c = ai.gen_spec.treesitter({ a = "@class.outer", i = "@class.inner" }), -- class
+                    s = ai.gen_spec.treesitter({ a = "@class.outer", i = "@class.inner" }), -- class
                     ["/"] = ai.gen_spec.treesitter({ a = "@comment.outer", i = "@comment.inner" }), -- comment
                     t = { "<([%p%w]-)%f[^<%w][^<>]->.-</%1>", "^<.->().*()</[^/]->$" }, -- tags
                     e = { -- Word with case
@@ -71,7 +71,7 @@ return {
                     ">",
                     function()
                         require("quicker").expand({ before = 2, after = 2, add_to_existing = true })
-                        vim.api.nvim_win_set_height(0, math.min(20, vim.api.nvim_buf_line_count(0)))
+                        vim.api.nvim_win_resize(0, -1, math.min(20, vim.api.nvim_buf_line_count(0)))
                     end,
                     desc = "Expand quickfix context",
                 },
@@ -166,7 +166,12 @@ return {
     {
         "gbprod/yanky.nvim",
         dependencies = { "folke/snacks.nvim" },
-        opts = {},
+        opts = {
+            system_clipboard = {
+                sync_with_ring = not vim.env.SSH_CONNECTION,
+            },
+            highlight = { timer = 150 },
+        },
         keys = {
             {
                 "<leader>sy",
@@ -286,9 +291,17 @@ return {
     },
     {
         "nvim-mini/mini.comment",
+        dependencies = { "JoosepAlviste/nvim-ts-context-commentstring" },
         event = "VeryLazy",
         version = false,
-        opts = {},
+        opts = {
+            options = {
+                custom_commentstring = function()
+                    return require("ts_context_commentstring.internal").calculate_commentstring()
+                        or vim.bo.commentstring
+                end,
+            },
+        },
     },
     {
         "nvim-mini/mini.splitjoin",
@@ -312,6 +325,11 @@ return {
         "echasnovski/mini.pairs",
         event = "InsertEnter",
         version = false,
+        opts = {},
+    },
+    {
+        "folke/ts-comments.nvim",
+        event = "VeryLazy",
         opts = {},
     },
     {
@@ -432,6 +450,13 @@ return {
             { "<c-k>", "<cmd><C-U>TmuxNavigateUp<cr>" },
             { "<c-l>", "<cmd><C-U>TmuxNavigateRight<cr>" },
             { "<c-\\>", "<cmd><C-U>TmuxNavigatePrevious<cr>" },
+        },
+    },
+    {
+        "JoosepAlviste/nvim-ts-context-commentstring",
+        lazy = true,
+        opts = {
+            enable_autocmd = false,
         },
     },
 }

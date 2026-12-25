@@ -3,7 +3,7 @@
     programs.npm.enable = true;
     programs.claude-code = {
       enable = true;
-      package = pkgs.unstable.claude-code;
+      package = pkgs.llm-agents.claude-code;
     };
   };
 }

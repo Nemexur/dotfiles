@@ -273,7 +273,7 @@
     };
   in {
     home.packages = with pkgs.unstable;
-      if pkgs.stdenv.isLinux
+      if pkgs.stdenv.hostPlatform.isLinux
       then [
         # Image Viewer
         kdePackages.gwenview
@@ -298,7 +298,7 @@
     xdg.configFile = let
       uoscPackage = pkgs.unstable.mpvScripts.uosc;
     in
-      lib.mkIf pkgs.stdenv.isDarwin {
+      lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
         "mpv/fonts/uosc_icons.otf".source = "${uoscPackage}/share/fonts/uosc_icons.otf";
         "mpv/fonts/uosc_textures.ttf".source = "${uoscPackage}/share/fonts/uosc_textures.ttf";
       };
@@ -425,12 +425,12 @@
           quality-menu
           chapterskip
         ]
-        ++ lib.optionals pkgs.stdenv.isLinux [mpris];
+        ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [mpris];
     };
 
-    services.playerctld.enable = pkgs.stdenv.isLinux;
+    services.playerctld.enable = pkgs.stdenv.hostPlatform.isLinux;
     services.jellyfin-mpv-shim = {
-      enable = pkgs.stdenv.isLinux;
+      enable = pkgs.stdenv.hostPlatform.isLinux;
       settings = {
         enable_gui = true;
         enable_osc = false;

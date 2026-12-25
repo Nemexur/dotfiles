@@ -8,9 +8,10 @@ return {
             go = { "golangcilint" },
             markdown = { "markdownlint-cli2" },
             sh = { "shellcheck" },
-            sql = { "sqruff" },
+            sql = { "sqlfluff" },
             yaml = { "yamllint" },
             zig = { "zlint" },
+            nix = { "statix" },
         },
     },
     config = function(_, opts)

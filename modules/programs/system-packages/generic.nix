@@ -46,6 +46,7 @@ let
       ncdu
 
       # Networking Tools
+      lsof
       wget
       curl
       httpie

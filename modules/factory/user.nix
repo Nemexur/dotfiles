@@ -14,8 +14,7 @@
           ++ lib.optionals isAdmin ["wheel"];
         shell = pkgs.zsh;
       };
-      programs.zsh.enable = true;
-      environment.shells = with pkgs; [bashInteractive zsh];
+      environment.shells = with pkgs; [bashInteractive zsh pkgs.unstable.nushell];
 
       home-manager.users."${username}" = {
         imports = [
@@ -34,8 +33,7 @@
         home = "/Users/${username}";
         shell = pkgs.zsh;
       };
-      programs.zsh.enable = true;
-      environment.shells = with pkgs; [bashInteractive zsh];
+      environment.shells = with pkgs; [bashInteractive zsh pkgs.unstable.nushell];
 
       home-manager.users."${username}" = {
         imports = [
@@ -47,7 +45,11 @@
       system.primaryUser = lib.mkIf isAdmin "${username}";
     };
 
-    homeManager."${username}" = {lib, config, ...}: {
+    homeManager."${username}" = {
+      lib,
+      config,
+      ...
+    }: {
       home = {
         inherit username;
 

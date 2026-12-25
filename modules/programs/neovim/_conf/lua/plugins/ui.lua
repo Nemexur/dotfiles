@@ -222,27 +222,6 @@ return {
                 desc = "History",
             },
             {
-                "<leader>su",
-                function()
-                    Snacks.picker.undo({
-                        win = {
-                            preview = { wo = { number = false, relativenumber = false, signcolumn = "no" } },
-                            input = {
-                                keys = {
-                                    ["<c-a>"] = { "yank_add", mode = { "n", "i" } },
-                                    ["<c-x>"] = { "yank_del", mode = { "n", "i" } },
-                                },
-                            },
-                        },
-                        actions = {
-                            yank_add = { action = "yank", field = "added_lines", notify = false },
-                            yank_del = { action = "yank", field = "removed_lines", notify = false },
-                        },
-                    })
-                end,
-                desc = "Undotree",
-            },
-            {
                 "<leader>sn",
                 function()
                     Snacks.notifier.show_history()
@@ -488,6 +467,7 @@ return {
     },
     {
         "andrewferrier/wrapping.nvim",
+        event = "VeryLazy",
         opts = {
             notify_on_switch = true,
             create_commands = false,

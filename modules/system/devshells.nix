@@ -61,8 +61,8 @@
           name = "odin";
           packages = with pkgs; [odin];
         };
-        zig-latest = pkgs.mkShell {
-          name = "zig-latest";
+        zig-stable = pkgs.mkShell {
+          name = "zig-stable";
           packages = with zigpkgs; [default];
         };
         zig-nightly = pkgs.mkShell {

@@ -19,14 +19,16 @@
           terminal
           tmux
           zsh
+          nu
           media
           k8s
 
           # AI
           claude-code
-          codex
           opencode
           pi-coding-agent
+          agent-skills
+          herdr
 
           # Services
           cron

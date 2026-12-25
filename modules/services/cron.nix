@@ -6,7 +6,7 @@ let
       config,
       ...
     }: {
-      config = lib.mkIf pkgs.stdenv.isLinux {
+      config = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
         systemd.user.services.tmux-clean-sessions = {
           Unit.Description = "Clean old and inactive tmux sessions";
           Service = {
@@ -50,7 +50,7 @@ let
       config,
       ...
     }: {
-      config = lib.mkIf pkgs.stdenv.isDarwin {
+      config = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
         launchd.agents.tmux-clean-sessions = {
           enable = true;
           config = {

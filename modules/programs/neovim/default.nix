@@ -39,6 +39,7 @@
         # nix
         nil
         alejandra
+        statix
 
         # ansible
         ansible-language-server
@@ -51,7 +52,6 @@
 
         # python
         ruff
-        pyright
         black
         python314Packages.flake8
         isort
@@ -65,7 +65,7 @@
         glib
 
         # docker
-        hadolint
+        pkgs.stable.hadolint
         docker-compose-language-service
         dockerfile-language-server
 
@@ -108,7 +108,7 @@
 
         # sql
         sqls
-        sqruff
+        sqlfluff
 
         # vim
         vim-language-server
@@ -119,15 +119,6 @@
 
         # k8s
         helm-ls
-
-        # ai
-        opencode
-        codex
-        codex-acp
-        claude-code
-        claude-agent-acp
-        pi-coding-agent
-        pkgs.local.pi-acp
       ];
     };
   };

@@ -33,6 +33,7 @@ return {
                 "make",
                 "markdown_inline",
                 "markdown",
+                "nu",
                 "printf",
                 "proto",
                 "python",
@@ -75,22 +76,22 @@ return {
                 keys = {
                     goto_next_start = {
                         ["]f"] = "@function.outer",
-                        ["]c"] = "@class.outer",
+                        ["]s"] = "@class.outer",
                         ["]a"] = "@parameter.inner",
                     },
                     goto_next_end = {
                         ["]F"] = "@function.outer",
-                        ["]C"] = "@class.outer",
+                        ["]S"] = "@class.outer",
                         ["]A"] = "@parameter.inner",
                     },
                     goto_previous_start = {
                         ["[f"] = "@function.outer",
-                        ["[c"] = "@class.outer",
+                        ["[s"] = "@class.outer",
                         ["[a"] = "@parameter.inner",
                     },
                     goto_previous_end = {
                         ["[F"] = "@function.outer",
-                        ["[C"] = "@class.outer",
+                        ["[S"] = "@class.outer",
                         ["[A"] = "@parameter.inner",
                     },
                 },

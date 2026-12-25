@@ -15,4 +15,30 @@
   flake.modules.darwin.ssh = {
     services.openssh.enable = true;
   };
+
+  flake.modules.homeManager.ssh = {
+    programs.ssh = {
+      enable = true;
+      enableDefaultConfig = false;
+
+      settings."*" = {
+        # Security
+        ForwardAgent = false;
+        AddKeysToAgent = "1h";
+        HashKnownHosts = true;
+        StrictHostKeyChecking = "ask";
+
+        # Connection reliability
+        ServerAliveInterval = 30;
+        ServerAliveCountMax = 3;
+        ConnectTimeout = 10;
+
+        # Performance
+        Compression = false;
+        ControlMaster = "auto";
+        ControlPath = "~/.ssh/cm-%C";
+        ControlPersist = "10m";
+      };
+    };
+  };
 }

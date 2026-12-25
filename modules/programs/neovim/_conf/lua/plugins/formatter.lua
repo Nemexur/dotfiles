@@ -17,7 +17,7 @@ return {
                 end
             end,
             sh = { "shfmt" },
-            sql = { "sqruff" },
+            sql = { "sqlfluff" },
             yaml = { "yamlfmt" },
             -- Lsp Formatting
             zig = { lsp_format = "prefer" },
@@ -32,6 +32,9 @@ return {
             ["_"] = { "trim_whitespace" },
         },
         formatters = {
+            sqlfluff = {
+                args = { "format", "--dialect=ansi", "-" },
+            },
             yamlfmt = {
                 prepend_args = {
                     "-formatter",

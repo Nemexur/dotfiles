@@ -3,7 +3,6 @@
     environment.systemPackages = with pkgs; [
       # system call monitoring
       strace
-      lsof
 
       # powerful tracing tool
       bpftrace

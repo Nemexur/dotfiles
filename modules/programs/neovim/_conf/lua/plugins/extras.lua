@@ -112,8 +112,13 @@ return {
         cmd = { "KeyAnalyzer" },
     },
     {
-        "mistweaverco/kulala.nvim",
+        "dont-be-evil-company/kulala.nvim",
         ft = { "http", "rest" },
+        opts = {
+            treesitter = {
+                enable = false,
+            },
+        },
         keys = {
             { "<leader>Rb", "<cmd>lua require('kulala').scratchpad()<cr>", desc = "Open scratchpad", ft = "http" },
             { "<leader>Rc", "<cmd>lua require('kulala').copy()<cr>", desc = "Copy as cURL", ft = "http" },

@@ -45,11 +45,14 @@
 
           # AI
           claude-code
-          codex
           opencode
           pi-coding-agent
+          agent-skills
+          herdr
+          rex
 
           # Services
+          ssh
           cron
           kdeconnect
           hypridle

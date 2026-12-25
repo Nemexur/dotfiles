@@ -8,7 +8,7 @@ args=(DEVSHELL)
 usage() {
     cat <<EOF
 Convenient command to launch predefined nix development sessions.
-If NIX_DEVELOP_OPTIONS are empty --command "zsh" is automatically appended.
+If NIX_DEVELOP_OPTIONS are empty --command "SHELL" is automatically appended.
 
 USAGE: ${script_name} [OPTIONS] ${args[*]} [NIX_DEVELOP_OPTIONS...]
 
@@ -54,7 +54,7 @@ devshell_name="${argv[0]}"
 nix_develop_options=("${argv[@]:1}")
 
 if [ ${#nix_develop_options[@]} -eq 0 ]; then
-    nix_develop_options=(--command "zsh")
+    nix_develop_options=(--command "${SHELL}")
 fi
 
 nix develop "${DOTFILES}#${devshell_name}" "${nix_develop_options[@]}"

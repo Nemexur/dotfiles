@@ -13,6 +13,7 @@
       LANG = "en_US.UTF-8";
       LSCOLORS = "exfxcxdxbxegedabagacad";
       MANPAGER = "nvim +Man!";
+      SHELL = "${lib.getExe' pkgs.zsh "zsh"}";
     };
     aliases =
       {
@@ -26,9 +27,21 @@
         du = "ncdu";
         f = "fd";
         g = "rg";
+        ga = "git add";
+        gc = "git commit";
         gco = "git checkout";
+        gcp = "git cherry-pick";
+        gdiff = "git diff";
+        gl = "git prettylog";
+        gp = "git push";
         gs = "git status";
+        gt = "git tag";
         icat = "kitty icat --align left";
+        jd = "jj desc";
+        jf = "jj git fetch";
+        jn = "jj new";
+        jp = "jj git push";
+        js = "jj st";
         k = "kubectl";
         kctx = "kubectx";
         kns = "kubens";
@@ -38,16 +51,16 @@
         ls = "eza --icons --color=always";
         lt = "eza --icons --color=always -T";
         mkdir = "mkdir -p";
-        ns = "nix-shell --command 'zsh'";
+        ns = "nix-shell -I nixpkgs=channel:nixos-unstable --command 'zsh'";
         p = "podman";
         pass = "gopass";
         rm = "trash";
         s = "sed";
-        ssh = "tmux-ssh";
+        tssh = "tmux-ssh";
         type = "type -a";
       }
       // (
-        if pkgs.stdenv.isDarwin
+        if pkgs.stdenv.hostPlatform.isDarwin
         then {
           pbc = "pbcopy";
           pbp = "pbpaste";
@@ -145,8 +158,6 @@
       cursor = "standout";
     };
   in {
-    age.secrets.home-envs.rekeyFile = ./home-envs.age;
-
     programs.zsh = {
       enable = true;
       enableCompletion = true;
@@ -273,9 +284,13 @@
         ];
     };
 
-    programs.fzf.enableZshIntegration = true;
-    programs.ghostty.enableZshIntegration = true;
-    programs.zoxide.enableZshIntegration = true;
-    programs.starship.enableZshIntegration = true;
+    programs = {
+      fzf.enableZshIntegration = true;
+      ghostty.enableZshIntegration = true;
+      zoxide.enableZshIntegration = true;
+      starship.enableZshIntegration = true;
+      nix-index.enableZshIntegration = true;
+      carapace.enableZshIntegration = true;
+    };
   };
 }

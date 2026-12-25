@@ -16,7 +16,7 @@ vim.api.nvim_create_autocmd({ "FocusGained", "TermClose", "TermLeave" }, {
 vim.api.nvim_create_autocmd("TextYankPost", {
     group = augroup("highlight_yank"),
     callback = function()
-        (vim.hl or vim.highlight).on_yank()
+        vim.hl.hl_op()
     end,
 })
 
@@ -80,6 +80,7 @@ vim.api.nvim_create_autocmd("FileType", {
         "spectre_panel",
         "startuptime",
         "tsplayground",
+        "nvim-undotree",
     },
     callback = function(ev)
         vim.bo[ev.buf].buflisted = false
@@ -221,6 +222,7 @@ vim.api.nvim_create_autocmd("FileType", {
         "make",
         "markdown_inline",
         "markdown",
+        "nu",
         "printf",
         "proto",
         "python",
@@ -258,9 +260,6 @@ vim.api.nvim_create_autocmd({ "BufReadPre", "BufNewFile" }, {
         local servers = vim.iter(vim.api.nvim_get_runtime_file("lsp/*.lua", true))
             :map(function(file)
                 return vim.fn.fnamemodify(file, ":t:r")
-            end)
-            :filter(function(name)
-                return name ~= "pyright"
             end)
             :totable()
         vim.lsp.enable(servers)

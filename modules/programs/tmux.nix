@@ -76,7 +76,7 @@
         # images. Raise it so `img2sixel photo.jpg` actually renders.
         set -s input-buffer-size 16777216
       ''
-      + lib.optionalString pkgs.stdenv.isDarwin ''
+      + lib.optionalString pkgs.stdenv.hostPlatform.isDarwin ''
         # Fix copy-mode on MacOS
         set-option -g default-command "${lib.getExe' pkgs.reattach-to-user-namespace "reattach-to-user-namespace"} -l $SHELL"
       '';
@@ -143,7 +143,8 @@
       set -g pane-border-format "─"
       set -g pane-border-style "fg=#4c4f69"
       set -g pane-active-border-style "bg=default fg=#4c4f69"
-      set -g popup-border-style "fg=#4c4f69"
+      set -g popup-style "fg=default,bg=default"
+      set -g popup-border-style "fg=#4c4f69,bg=default"
       set -g status-bg default
       set -g status-style bg=default
 
@@ -174,7 +175,7 @@
       set -g window-status-current-format "''${window_left_sep}''${window_curr_symbol} ''${window_curr_name}''${window_right_sep}"
     '';
   in {
-    home.packages = lib.mkIf pkgs.stdenv.isDarwin [
+    home.packages = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin [
       pkgs.reattach-to-user-namespace
     ];
 

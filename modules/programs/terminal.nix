@@ -4,7 +4,7 @@
     programs.kitty.enable = true;
 
     programs.foot = {
-      enable = pkgs.stdenv.isLinux;
+      enable = pkgs.stdenv.hostPlatform.isLinux;
       settings = {
         main = {
           term = "xterm-256color";
@@ -24,7 +24,7 @@
     programs.ghostty = {
       enable = true;
       package =
-        if pkgs.stdenv.isDarwin
+        if pkgs.stdenv.hostPlatform.isDarwin
         then pkgs.brewCasks.ghostty
         else pkgs.ghostty;
       installBatSyntax = true;
@@ -33,7 +33,7 @@
           theme = "Dracula";
           font-family = "JetBrainsMono NF";
           font-size =
-            if pkgs.stdenv.isDarwin
+            if pkgs.stdenv.hostPlatform.isDarwin
             then 15
             else 12;
           background-opacity = 0.8;
@@ -41,7 +41,7 @@
           copy-on-select = "clipboard";
         }
         // (
-          if pkgs.stdenv.isDarwin
+          if pkgs.stdenv.hostPlatform.isDarwin
           then {
             macos-option-as-alt = true;
             macos-auto-secure-input = true;

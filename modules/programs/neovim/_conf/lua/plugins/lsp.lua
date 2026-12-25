@@ -10,7 +10,6 @@ return {
             "saghen/blink.compat",
             { "nvim-mini/mini.icons", version = false },
             { "mikavilpas/blink-ripgrep.nvim", version = "*" },
-            { "marcoSven/blink-cmp-yanky" },
         },
         config = function()
             local blink = require("blink.cmp")
@@ -25,7 +24,7 @@ return {
                     nerd_font_variant = "mono",
                 },
                 sources = {
-                    default = { "lsp", "path", "snippets", "buffer", "yank", "ripgrep" },
+                    default = { "lsp", "path", "snippets", "buffer", "ripgrep" },
                     per_filetype = {
                         sql = { inherit_defaults = true, "dadbod" },
                         lua = { inherit_defaults = true, "lazydev" },
@@ -44,17 +43,6 @@ return {
                             async = true,
                             score_offset = -10,
                             opts = {},
-                        },
-                        yank = {
-                            name = "yank",
-                            module = "blink-yanky",
-                            score_offset = -8,
-                            opts = {
-                                minLength = 5,
-                                onlyCurrentFiletype = true,
-                                trigger_characters = { '"' },
-                                kind_icon = "󰅍",
-                            },
                         },
                     },
                 },

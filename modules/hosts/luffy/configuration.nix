@@ -45,6 +45,7 @@
       ++ (with inputs.self.modules.generic; [
         systemConstants
         pkgs-by-name
+        llm-agents
       ])
       ++ [
         inputs.nixos-hardware.nixosModules.lenovo-thinkpad-p14s-amd-gen6

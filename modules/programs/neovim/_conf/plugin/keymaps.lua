@@ -49,9 +49,25 @@ Snacks.keymap.set(
     { expr = true, replace_keycodes = false, desc = "Delete to the beginning" }
 )
 
+-- Add undo break-points
+Snacks.keymap.set("i", ",", ",<c-g>u")
+Snacks.keymap.set("i", ".", ".<c-g>u")
+Snacks.keymap.set("i", ";", ";<c-g>u")
+
 -- sane C-d, C-u
 Snacks.keymap.set("n", "<C-d>", "<C-d>zz")
 Snacks.keymap.set("n", "<C-u>", "<C-u>zz")
+
+-- undotree
+Snacks.keymap.set("n", "<leader>su", function()
+    require("undotree").open()
+end, { desc = "Undotree" })
+
+-- clear multicursor
+Snacks.keymap.set("n", "<leader>m", function()
+    local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+    vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end, { desc = "Clear Multicursors" })
 
 -- commenting
 Snacks.keymap.set("n", "gco", "o<esc>Vcx<esc><cmd>normal gcc<cr>fxa<bs>", { desc = "Add Comment Below" })

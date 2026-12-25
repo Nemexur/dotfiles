@@ -45,11 +45,11 @@
       maxCacheTtl = 120; # 2 min
       pinentry = {
         package =
-          if pkgs.stdenv.isDarwin
+          if pkgs.stdenv.hostPlatform.isDarwin
           then pkgs.local.pinentry-touchid
           else pkgs.pinentry-qt;
         program =
-          if pkgs.stdenv.isDarwin
+          if pkgs.stdenv.hostPlatform.isDarwin
           then "pinentry-touchid"
           else "pinentry-qt";
       };

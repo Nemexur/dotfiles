@@ -19,9 +19,12 @@
       programs.npm.enable = true;
       programs.opencode = {
         enable = true;
-        package = pkgs.unstable.opencode;
+        package = pkgs.llm-agents.opencode;
         enableMcpIntegration = true;
-        tui.theme = "system";
+        cli.theme = {
+          name = "system";
+          mode = "system";
+        };
         settings = lib.mkMerge [
           {
             plugin = ["opencode-claude-auth@latest" "opencode-openai-codex-auth@latest"];

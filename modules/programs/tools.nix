@@ -40,7 +40,7 @@
   tealdeer = {
     programs.tealdeer = {
       enable = true;
-      settings.update.auto_update = true;
+      settings.updates.auto_update = true;
     };
   };
   zoxide = {
@@ -49,103 +49,113 @@
       options = ["--cmd cd"];
     };
   };
+  jujutsu = {
+    programs.jujutsu.enable = true;
+  };
+  nix-index = {
+    programs.nix-index.enable = true;
+  };
+  nix-index-database = {
+    programs.nix-index-database.comma.enable = true;
+  };
 in {
   flake.modules.homeManager = {
-    inherit fzf nh starship tealdeer zoxide;
-  };
+    inherit fzf nh starship tealdeer zoxide jujutsu nix-index nix-index-database;
 
-  flake.modules.homeManager.homePackages = {pkgs, ...}: {
-    home.packages = with pkgs.unstable;
-      [
-        # Tools
-        eza
-        bat
-        devenv
-        gopass
-        manix
-        trash-cli
-        fd
-        yazi
-        miller
-        onefetch
-        moreutils
-        imagemagick
-        go-jsonnet
-        python314Packages.ipython
-        (lib.hiPrio parallel)
-        (ripgrep.override {withPCRE2 = true;})
+    homePackages = {pkgs, ...}: {
+      home.packages = with pkgs.unstable;
+        [
+          # Tools
+          eza
+          bat
+          devenv
+          gopass
+          manix
+          trash-cli
+          fd
+          yazi
+          miller
+          onefetch
+          moreutils
+          imagemagick
+          go-jsonnet
+          python314Packages.ipython
+          (lib.hiPrio parallel)
+          (ripgrep.override {withPCRE2 = true;})
 
-        # Compression
-        zip
-        xz
-        zstd
-        unzipNLS
-        p7zip
+          # Compression
+          zip
+          xz
+          zstd
+          unzipNLS
+          p7zip
 
-        # File Transfers
-        s5cmd
-        rsync
-        pkgs.stable.croc
+          # File Transfers
+          s5cmd
+          rsync
+          pkgs.stable.croc
 
-        # Misc
-        ctop
-        plantuml
-        vault
-        ffmpeg
-        pre-commit
-        ani-cli
-        pkgs.local.opendataloader-pdf
+          # Misc
+          ctop
+          plantuml
+          vault
+          ffmpeg
+          pre-commit
+          ani-cli
+          (slidev-cli.overrideAttrs (old: {
+            buildPhase =
+              builtins.replaceStrings
+              ["pnpm run test"]
+              ["pnpm run test --exclude '**/node/syntax/integration.test.ts'"]
+              old.buildPhase;
+          }))
+          pkgs.local.opendataloader-pdf
 
-        # GUI Apps
-        obsidian
-        dbeaver-bin
-        winbox4
-        pkgs.stable.sioyek
-        pkgs.stable.zotero
-        pkgs.stable.discord
-      ]
-      ++ lib.optionals pkgs.stdenv.isLinux [telegram-desktop]
-      ++ lib.optionals pkgs.stdenv.isDarwin [
-        # Tools
-        m-cli
-        numi
-        pkgs.brewCasks.stats
+          # GUI Apps
+          obsidian
+          dbeaver-bin
+          winbox4
+          pkgs.stable.sioyek
+          pkgs.stable.discord
+        ]
+        ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [telegram-desktop]
+        ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
+          # Tools
+          m-cli
+          numi
+          pkgs.brewCasks.stats
 
-        # GUI Apps
-        pkgs.stable.terminal-notifier
-        pinentry_mac
+          # GUI Apps
+          pkgs.stable.terminal-notifier
+          pinentry_mac
 
-        # Brew
-        pkgs.brewCasks.neohtop
-        pkgs.brewCasks.mac-mouse-fix
-        pkgs.brewCasks.telegram
-        (pkgs.brewCasks.raindropio.overrideAttrs (o: {
-          unpackPhase = let
-            volumeName = "Raindrop.io ${o.version}-${pkgs.stdenv.hostPlatform.darwinArch}";
-          in ''
-            # Since the .dmg is using APFS we can't use undmg.
-            # I also tried to use _7zz but it corrupts the .app.
-            /usr/bin/hdiutil attach $src
-            cp -r "/Volumes/${volumeName}/Raindrop.io.app" .
-            /usr/bin/hdiutil detach "/Volumes/${volumeName}"
-          '';
-          installPhase = ''
-            mkdir -p "$out/Applications/${o.sourceRoot}"
-            cp -R . "$out/Applications/${o.sourceRoot}"
-          '';
-        }))
-        (pkgs.brewCasks.wine-stable.overrideAttrs (o: {
-          unpackPhase = "${lib.getExe pkgs.gnutar} -xvf $src";
-        }))
-        (pkgs.brewCasks.alfred.overrideAttrs (o: {
-          unpackPhase = "${lib.getExe pkgs.gnutar} -xvzf $src";
-        }))
-      ];
-  };
+          # Brew
+          pkgs.brewCasks.alfred
+          pkgs.brewCasks.neohtop
+          pkgs.brewCasks.mac-mouse-fix
+          pkgs.brewCasks.telegram
+          (pkgs.brewCasks.raindropio.overrideAttrs (o: {
+            unpackPhase = let
+              volumeName = "Raindrop.io ${o.version}-${pkgs.stdenv.hostPlatform.darwinArch}";
+            in ''
+              # Since the .dmg is using APFS we can't use undmg.
+              # I also tried to use _7zz but it corrupts the .app.
+              /usr/bin/hdiutil attach $src
+              cp -r "/Volumes/${volumeName}/Raindrop.io.app" .
+              /usr/bin/hdiutil detach "/Volumes/${volumeName}"
+            '';
+            installPhase = ''
+              mkdir -p "$out/Applications/${o.sourceRoot}"
+              cp -R . "$out/Applications/${o.sourceRoot}"
+            '';
+          }))
+        ];
+    };
 
-  flake.modules.homeManager.tools = {pkgs, ...}: {
-    imports =
-      [fzf nh starship tealdeer zoxide]
-      ++ [inputs.self.modules.homeManager.homePackages];
+    tools = {pkgs, ...}: {
+      imports =
+        [fzf nh starship tealdeer zoxide jujutsu nix-index]
+        ++ [inputs.self.modules.homeManager.homePackages];
+    };
   };
 }

@@ -7,7 +7,6 @@ vim.g.vimtex_quickfix_mode = 2
 vim.g.trouble_lualine = true
 
 vim.opt.mouse = "a"
-vim.opt.shell = "zsh"
 vim.opt.smoothscroll = true
 vim.opt.fileencoding = "utf-8"
 vim.opt.spelllang = { "en" }

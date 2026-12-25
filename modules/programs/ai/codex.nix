@@ -3,7 +3,7 @@
     programs.npm.enable = true;
     programs.codex = {
       enable = true;
-      package = pkgs.unstable.codex;
+      package = pkgs.llm-agents.codex;
     };
   };
 }
