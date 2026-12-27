@@ -1,4 +1,7 @@
 {inputs, ...}: let
+  devenv = {
+    programs.devenv.enable = true;
+  };
   fzf = {
     programs.fzf = {
       enable = true;
@@ -8,8 +11,10 @@
   nh = {config, ...}: {
     programs.nh = {
       enable = true;
-      clean.enable = true;
-      clean.extraArgs = "--keep-since 7d --keep 3";
+      clean = {
+        enable = true;
+        extraArgs = "--keep-since 7d --keep 5";
+      };
       flake = "${config.home.homeDirectory}/.dotfiles";
     };
   };
@@ -60,7 +65,7 @@
   };
 in {
   flake.modules.homeManager = {
-    inherit fzf nh starship tealdeer zoxide jujutsu nix-index nix-index-database;
+    inherit devenv fzf nh starship tealdeer zoxide jujutsu nix-index nix-index-database;
 
     homePackages = {pkgs, ...}: {
       home.packages = with pkgs.unstable;
@@ -68,7 +73,6 @@ in {
           # Tools
           eza
           bat
-          devenv
           gopass
           manix
           trash-cli
@@ -93,7 +97,7 @@ in {
           # File Transfers
           s5cmd
           rsync
-          pkgs.stable.croc
+          croc
 
           # Misc
           ctop
@@ -154,7 +158,7 @@ in {
 
     tools = {pkgs, ...}: {
       imports =
-        [fzf nh starship tealdeer zoxide jujutsu nix-index]
+        [devenv fzf nh starship tealdeer zoxide jujutsu nix-index]
         ++ [inputs.self.modules.homeManager.homePackages];
     };
   };

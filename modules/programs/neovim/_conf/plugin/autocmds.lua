@@ -194,6 +194,21 @@ vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
     end,
 })
 
+-- add kulala_http treesitter parser
+vim.api.nvim_create_autocmd("User", {
+    group = augroup("kulala-treesitter"),
+    pattern = "TSUpdate",
+    callback = function()
+        require("nvim-treesitter.parsers").kulala_http = {
+            install_info = {
+                url = "https://github.com/dont-be-evil-company/tree-sitter-kulala-http",
+                queries = "queries/kulala_http",
+                revision = "main",
+            },
+        }
+    end,
+})
+
 -- configure treesitter
 vim.api.nvim_create_autocmd("FileType", {
     group = augroup("treesitter"),

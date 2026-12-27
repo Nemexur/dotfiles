@@ -1,7 +1,7 @@
 # Run `nix-shell -p just`, then use `just` to list these recipes.
 # Recipes use nh; `nix shell` supplies it during bootstrap if necessary.
 
-set shell := ["bash", "-eu", "-o", "pipefail", "-c"]
+set shell := ["nu", "-c"]
 
 nh := "nix shell nixpkgs#nh --command nh"
 
@@ -19,11 +19,15 @@ fmt:
 
 # Update all flake inputs.
 update:
-    nix flake update
+    #!/usr/bin/env nu
+    let token = gh auth token | str trim -c '"';
+    nix flake update --option access-tokens github.com=($token)
 
 # Regenerate flake.nix from module-declared flake inputs.
 write-flake:
-    nix run .#write-flake
+    #!/usr/bin/env nu
+    let token = gh auth token | str trim -c '"';
+    nix run ".#write-flake" --option access-tokens github.com=($token)
 
 # Build a NixOS configuration without activating it.
 build-nixos host="luffy":

@@ -88,3 +88,5 @@ vim.filetype.add({
         ["rest"] = "rest",
     },
 })
+vim.treesitter.language.register("kulala_http", { "http", "rest" })
+vim.treesitter.language.register("markdown", { "kulala_ui" })

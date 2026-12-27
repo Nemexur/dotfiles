@@ -12,6 +12,10 @@ let
       tree
       openssl
 
+      # Security
+      age
+      rage
+
       # System Monitoring
       procs
       btop

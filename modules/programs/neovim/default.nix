@@ -115,7 +115,7 @@
 
         # zig
         zls
-        zig-zlint
+        pkgs.stable.zig-zlint
 
         # k8s
         helm-ls

@@ -1,6 +1,12 @@
 {
   flake.modules.nixos.luffy = {
-    age.rekey.hostPubkey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIB1sDaqbpFRDEKPa3CtsAacX3mS1KetWNcFcbVWx22RY";
+    age = {
+      identityPaths = ["/var/lib/agenix/system.agekey"];
+      rekey = {
+        hostPubkey = ../../../secrets/luffy/system-recipient.pub;
+        localStorageDir = ../../../secrets/rekeyed/luffy;
+      };
+    };
   };
 
   flake.modules.homeManager.luffy-secret = {
@@ -8,10 +14,12 @@
     config,
     ...
   }: {
-    age.identityPaths = ["${config.home.homeDirectory}/.ssh/agenix"];
-    age.rekey = {
-      hostPubkey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ/z0IJo6bPu+y6UwuqcIaQLfteC58rilVeSQKBwgWDp";
-      localStorageDir = ../../../secrets/rekeyed/home-luffy;
+    age = {
+      identityPaths = ["${config.home.homeDirectory}/.config/agenix/luffy.agekey"];
+      rekey = {
+        hostPubkey = ../../../secrets/luffy/home-recipient.pub;
+        localStorageDir = ../../../secrets/rekeyed/home-luffy;
+      };
     };
   };
 }

@@ -15,7 +15,8 @@ repos:
       - id: check-shebang-scripts-are-executable
       - id: destroyed-symlinks
       - id: trailing-whitespace
+        exclude: flake.lock|\.age
       - id: end-of-file-fixer
-        exclude: flake.lock
+        exclude: flake.lock|\.age
       - id: detect-private-key
       - id: debug-statements

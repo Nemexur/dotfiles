@@ -270,9 +270,11 @@
               | lines
               | where ($it | str starts-with "export")
               | reduce --fold {} {|line, acc|
-                  let assignment = ($line | str trim | str replace --regex "^export " "")
+                  let assignment = ($line | str trim | str replace --regex "^export " "" | str replace --regex " *#.*$" "")
                   let parts = ($assignment | split row "=")
-                  $acc | insert ($parts | first) ($parts | skip 1 | str join "=")
+                  let env_name = ($parts | first)
+                  let env_value = ($parts | skip 1 | str join "=" | str trim --char '"' | str trim --char "'")
+                  $acc | insert $env_name $env_value
                 }
             } else { {} }
           }
@@ -286,6 +288,7 @@
       zoxide.enableNushellIntegration = true;
       starship.enableNushellIntegration = true;
       nix-index.enableNushellIntegration = true;
+      devenv.enableNushellIntegration = true;
       carapace.enableNushellIntegration = false;
     };
   };

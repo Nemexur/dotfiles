@@ -40,8 +40,13 @@
           media
           terminal
           tmux
-          zsh
           k8s
+
+          # Shell
+          carapace
+          nu
+          shell-secrets
+          zsh
 
           # AI
           claude-code

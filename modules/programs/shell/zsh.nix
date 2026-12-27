@@ -290,6 +290,7 @@
       zoxide.enableZshIntegration = true;
       starship.enableZshIntegration = true;
       nix-index.enableZshIntegration = true;
+      devenv.enableZshIntegration = true;
       carapace.enableZshIntegration = true;
     };
   };
