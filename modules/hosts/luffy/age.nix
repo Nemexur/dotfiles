@@ -4,7 +4,7 @@
       identityPaths = ["/var/lib/agenix/system.agekey"];
       rekey = {
         hostPubkey = ../../../secrets/luffy/system-recipient.pub;
-        localStorageDir = ../../../secrets/rekeyed/luffy;
+        localStorageDir = ../../../secrets/rekeyed/system/luffy;
       };
     };
   };
@@ -15,10 +15,10 @@
     ...
   }: {
     age = {
-      identityPaths = ["${config.home.homeDirectory}/.config/agenix/luffy.agekey"];
+      identityPaths = ["${config.home.homeDirectory}/.config/agenix/home.agekey"];
       rekey = {
         hostPubkey = ../../../secrets/luffy/home-recipient.pub;
-        localStorageDir = ../../../secrets/rekeyed/home-luffy;
+        localStorageDir = ../../../secrets/rekeyed/home/luffy;
       };
     };
   };

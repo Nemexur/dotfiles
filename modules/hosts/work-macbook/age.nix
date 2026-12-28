@@ -4,7 +4,7 @@
       identityPaths = ["/var/lib/agenix/system.agekey"];
       rekey = {
         hostPubkey = ../../../secrets/work-macbook/system-recipient.pub;
-        localStorageDir = ../../../secrets/rekeyed/work-macbook;
+        localStorageDir = ../../../secrets/rekeyed/system/work-macbook;
       };
     };
   };
@@ -18,7 +18,7 @@
       identityPaths = ["${config.home.homeDirectory}/.config/agenix/home.agekey"];
       rekey = {
         hostPubkey = ../../../secrets/work-macbook/home-recipient.pub;
-        localStorageDir = ../../../secrets/rekeyed/home-work-macbook;
+        localStorageDir = ../../../secrets/rekeyed/home/work-macbook;
       };
       secrets.work-envs.rekeyFile = ./work-envs.age;
     };

@@ -13,13 +13,13 @@ let
 in {
   flake.modules = {
     nixos.age-rekey = {config, ...} @ args: {
-      age.rekey = ageCfg (../../secrets/rekeyed/${config.networking.hostName}) args;
+      age.rekey = ageCfg (../../secrets/rekeyed/system/${config.networking.hostName}) args;
     };
     darwin.age-rekey = {config, ...} @ args: {
-      age.rekey = ageCfg (../../secrets/rekeyed/${config.networking.hostName}) args;
+      age.rekey = ageCfg (../../secrets/rekeyed/system/${config.networking.hostName}) args;
     };
     homeManager.age-rekey = {config, ...} @ args: {
-      age.rekey = ageCfg (../../secrets/rekeyed/home-${config.networking.hostName}) args;
+      age.rekey = ageCfg (../../secrets/rekeyed/home/${config.networking.hostName}) args;
     };
   };
 }
