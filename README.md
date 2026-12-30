@@ -29,15 +29,16 @@ nix-darwin, and Home Manager modules.
 
 ## Prerequisites
 
-Install [Nix](https://nixos.org/download/) with flakes enabled, plus `git`,
-`just`, and GitHub CLI (`gh`) authenticated for lock regeneration. `nh` is
-provided by the Justfile through `nix shell` when it is not already installed.
-
-For a temporary `just` shell:
+Install [Nix](https://nixos.org/download/) with `nix-command` and `flakes`
+enabled. Open a temporary shell with Git, `just`, and Nushell (`nu`):
 
 ```sh
-nix-shell -p just
+nix shell nixpkgs#git nixpkgs#gh nixpkgs#just nixpkgs#nushell
 ```
+
+Run the clone and setup commands below from that shell. The Justfile supplies
+`nh` through `nix shell`. `just write-lock` also requires an authenticated
+GitHub CLI (`gh`).
 
 ## Install or apply
 
@@ -48,51 +49,52 @@ nix-shell -p just
    cd ~/.dotfiles
    ```
 
-2. Build and activate the configuration for the target host:
+2. On the target host, use `switch-*` to build and activate the configuration
+   in one step. Use `build-*` only if you want to build without activating.
 
-   ```sh
-   just
-   just build-nixos luffy
-   just switch-nixos luffy
-   ```
+   | Host | Build and activate | Build only (optional) |
+   | --- | --- | --- |
+   | `luffy` | `just switch-nixos luffy` | `just build-nixos luffy` |
+   | `work-macbook` | `just switch-darwin work-macbook` | `just build-darwin work-macbook` |
 
-   On macOS, use the Darwin recipes for the configured work host:
-
-   ```sh
-   just build-darwin work-macbook
-   just switch-darwin work-macbook
-   ```
-
-   `switch-*` uses `nh` and may require elevation. Review changes and ensure
-   the required secrets are available before activation.
+   Before switching, provision the [host's secret identities](#secrets-and-adding-hosts)
+   and review what will change. Switching applies both system and Home Manager
+   settings and may require elevation.
 
 ## Daily use
 
 ```sh
 just                 # list recipes
-just check           # evaluate flake checks
+just check           # run the flake checks and evaluate both host derivations
 just fmt             # format Nix files
 just write-lock      # regenerate pinned .tack input lock data
 just clean           # clean old Nix generations via nh
+just switch-nixos    # build and activate the NixOS configuration
+just switch-darwin   # build and activate the Darwin configuration
 ```
 
-Build before switching when you only want to validate a change. Extra Nix build
-options can be passed after `--`:
+Run `just check` after changing shared modules or pins. It does not
+replace a build on the target host. To pass extra flags, call `nh` directly:
 
 ```sh
-just build-nixos luffy -- --show-trace
+nh os switch -H luffy --show-trace
 ```
 
 ## Secrets and adding hosts
 
-Secrets are managed with `agenix` and `agenix-rekey`. Activation requires the
-appropriate age identity (normally `~/.ssh/agenix`) and the host's rekeyed
-secret files. Host and user recipient public keys are maintained under
-`secrets/`; host-specific age configuration is in `modules/hosts/<host>/age.nix`.
+Secrets are managed with `agenix` and `agenix-rekey`. Before activation, make
+sure the host has its rekeyed secret files and matching private identities:
+
+- System: `/var/lib/agenix/system.agekey`, readable by root.
+- Home Manager: `~/.config/agenix/home.agekey` in the configured user's home,
+  readable by that user.
+
+Keep both files private. The paths are the same on both hosts, but the keys are
+host-specific. Matching recipient public keys are under `secrets/<host>/`;
+configuration is in `modules/hosts/<host>/age.nix`.
 
 To add a host, add its host/user recipients and age configuration, create the
 host modules under `modules/hosts/<host>/`, and expose the configuration from
-its `flake-parts.nix`. Then run `agenix-rekey`, build with the matching
-`just build-* <host>` recipe, and activate with `just switch-* <host>`. Keep the
-required private identity and secret source material available; never copy
+its `flake-parts.nix`. Then run `agenix rekey -a`, and activate with `just switch-* <host>`.
+Keep the required private identity and secret source material available; never copy
 another host's encrypted secrets or private keys.

@@ -1,6 +1,3 @@
-# Run `nix-shell -p just`, then use `just` to list these recipes.
-# Recipes use nh; `nix shell` supplies it during bootstrap if necessary.
-
 set shell := ["nu", "-c"]
 
 nh := "nix shell nixpkgs#nh --command nh"
@@ -9,9 +6,11 @@ nh := "nix shell nixpkgs#nh --command nh"
 default:
     @just --list
 
-# Evaluate this flake's checks.
+# Run this flake's checks.
 check:
     nix flake check
+    nix eval .#nixosConfigurations.luffy.config.system.build.toplevel.drvPath
+    nix eval .#darwinConfigurations.work-macbook.config.system.build.toplevel.drvPath
 
 # Format Nix files.
 fmt:
@@ -25,20 +24,20 @@ write-lock:
 
 # Build a NixOS configuration without activating it.
 build-nixos host="luffy":
-    {{nh}} os build . --hostname {{host}}
+    {{ nh }} os build . --hostname {{ host }}
 
 # Build and activate a NixOS configuration.
 switch-nixos host="luffy":
-    {{nh}} os switch . --hostname {{host}}
+    {{ nh }} os switch . --hostname {{ host }}
 
 # Build a nix-darwin configuration without activating it.
-build-darwin host="zoro":
-    {{nh}} darwin build . --hostname {{host}}
+build-darwin host="work-macbook":
+    {{ nh }} darwin build . --hostname {{ host }}
 
 # Build and activate a nix-darwin configuration.
-switch-darwin host="zoro":
-    {{nh}} darwin switch . --hostname {{host}}
+switch-darwin host="work-macbook":
+    {{ nh }} darwin switch . --hostname {{ host }}
 
 # Remove old Nix generations and unused store paths.
 clean:
-    {{nh}} clean all
+    {{ nh }} clean all
