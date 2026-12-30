@@ -12,6 +12,9 @@ let
       tree
       openssl
 
+      # Nix Tools
+      tack
+
       # Security
       age
       rage

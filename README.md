@@ -1,63 +1,54 @@
 # Dotfiles
 
-Personal Nix flake for NixOS and macOS. It replaces the repository's former
-Ansible-based setup with composable NixOS, nix-darwin, and Home Manager modules.
+Personal Nix configuration for NixOS and macOS, built from composable NixOS,
+nix-darwin, and Home Manager modules.
 
 > This is a personal configuration, not a generic installer. It contains
-> host-specific hardware settings, user names, and encrypted secrets. Read and
-> adapt the relevant host and user modules before applying it on another machine.
+> host-specific settings and encrypted secrets. Read and adapt the relevant
+> host and user modules before applying it on another machine.
 
 ## Hosts
 
-| Host           | Platform      | Configuration           |
-| -------------- | ------------- | ----------------------- |
-| `luffy`        | x86_64 Linux  | NixOS desktop/laptop    |
-| `zoro`         | Apple Silicon | nix-darwin              |
-| `work-macbook` | Apple Silicon | nix-darwin work machine |
+| Host           | Platform      | Configuration        |
+| -------------- | ------------- | -------------------- |
+| `luffy`        | x86_64 Linux  | NixOS desktop/laptop |
+| `work-macbook` | Apple Silicon | nix-darwin work host |
 
 ## Layout
 
-- `flake.nix` — flake inputs and the top-level module importer. Generated with
-  [`flake-file`](https://github.com/vic/flake-file); change the declarations in
-  `modules/` and regenerate it rather than editing it directly.
-- `modules/hosts/` — per-host configuration, hardware, users, and secrets.
+- `flake.nix` and `default.nix` — flake entry point and output construction.
+- `.tack/` — pinned flake inputs and lock data; input declarations live in
+  `modules/nix/inputs/`.
+- `modules/hosts/` — per-host configuration, users, and secrets.
+- `modules/factory/` — reusable host/user configuration factories.
 - `modules/system/` — shared OS and system settings.
 - `modules/programs/` — shared applications and Home Manager programs.
 - `modules/services/` — shared service configuration.
-- `modules/users/` — reusable user definitions.
-- `secrets/` — public age identity and encrypted, host-specific secret material.
+- `secrets/` — public age recipient keys and encrypted host-specific material.
 - `packages/` — local package sources.
 
 ## Prerequisites
 
-Install [Nix](https://nixos.org/download/) yourself, with flakes enabled. The
-commands below use [`just`](https://github.com/casey/just) as a small command
-runner and [`nh`](https://github.com/viperML/nh) for NixOS and nix-darwin
-operations.
+Install [Nix](https://nixos.org/download/) with flakes enabled, plus `git`,
+`just`, and GitHub CLI (`gh`) authenticated for lock regeneration. `nh` is
+provided by the Justfile through `nix shell` when it is not already installed.
 
-This configuration installs `just` and `nh` after it has been activated. Until
-then, enter a temporary shell containing `just`:
+For a temporary `just` shell:
 
 ```sh
 nix-shell -p just
 ```
 
-The Justfile obtains `nh` through `nix shell` when it is not already available,
-so no separate bootstrap package is required.
-
 ## Install or apply
 
-1. Clone this repository to the location expected by the configuration:
+1. Clone the repository to the configured location:
 
    ```sh
    git clone https://github.com/Nemexur/dotfiles.git ~/.dotfiles
    cd ~/.dotfiles
    ```
 
-2. Start the temporary `just` shell shown above.
-
-3. Inspect available commands, then build or activate the configuration for the
-   current machine:
+2. Build and activate the configuration for the target host:
 
    ```sh
    just
@@ -65,31 +56,15 @@ so no separate bootstrap package is required.
    just switch-nixos luffy
    ```
 
-   On macOS, use the Darwin recipes instead:
+   On macOS, use the Darwin recipes for the configured work host:
 
    ```sh
-   just build-darwin zoro
-   just switch-darwin zoro
+   just build-darwin work-macbook
+   just switch-darwin work-macbook
    ```
 
-   The `switch-*` recipes use `nh`, which handles elevation when activation
-   requires it. Review the diff and any secret prerequisites before confirming.
-
-## Register a new host
-
-1. Add the host and user public SSH keys to the appropriate `age.rekey`
-   configuration (and keep the corresponding private identity available on the
-   machine, normally at `~/.ssh/agenix`).
-2. Run `agenix-rekey` to create or refresh the host's rekeyed secret files.
-3. Create `modules/hosts/<host>/` with the host configuration, user module, age
-   configuration, and `flake-parts.nix` that exposes the NixOS or nix-darwin
-   configuration.
-4. Build and activate it with the matching `just build-* <host>` and
-   `just switch-* <host>` commands; fix evaluation, build, and activation issues
-   as they appear.
-5. Add the gopass repository that provides the host's secret material.
-
-Do not copy another host's encrypted secrets or private keys.
+   `switch-*` uses `nh` and may require elevation. Review changes and ensure
+   the required secrets are available before activation.
 
 ## Daily use
 
@@ -97,22 +72,27 @@ Do not copy another host's encrypted secrets or private keys.
 just                 # list recipes
 just check           # evaluate flake checks
 just fmt             # format Nix files
-just update          # update flake inputs
+just write-lock      # regenerate pinned .tack input lock data
 just clean           # clean old Nix generations via nh
 ```
 
-Use `just build-nixos <host>` or `just build-darwin <host>` before a switch when
-you only want to validate a change. Pass any extra Nix build options after `--`,
-for example:
+Build before switching when you only want to validate a change. Extra Nix build
+options can be passed after `--`:
 
 ```sh
 just build-nixos luffy -- --show-trace
 ```
 
-## Secrets
+## Secrets and adding hosts
 
-Secrets are managed with `agenix` and `agenix-rekey`; activation expects the
+Secrets are managed with `agenix` and `agenix-rekey`. Activation requires the
 appropriate age identity (normally `~/.ssh/agenix`) and the host's rekeyed
-secret files. They are deliberately not documented as a one-size-fits-all
-bootstrap procedure. Do not copy another host's encrypted secrets or private
-keys.
+secret files. Host and user recipient public keys are maintained under
+`secrets/`; host-specific age configuration is in `modules/hosts/<host>/age.nix`.
+
+To add a host, add its host/user recipients and age configuration, create the
+host modules under `modules/hosts/<host>/`, and expose the configuration from
+its `flake-parts.nix`. Then run `agenix-rekey`, build with the matching
+`just build-* <host>` recipe, and activate with `just switch-* <host>`. Keep the
+required private identity and secret source material available; never copy
+another host's encrypted secrets or private keys.

@@ -6,6 +6,8 @@
   }: {
     options.brewSettings = {
       enable = lib.mkEnableOption "Whether to enable HomeBrew or not";
+      # Applications to install from Mac App Store using mas.
+      # For details, see https://github.com/mas-cli/mas
       masApps = lib.mkOption {
         type = lib.types.attrs;
         default = {};
@@ -20,7 +22,7 @@
       cfg = config.brewSettings;
     in {
       homebrew = {
-        enable = cfg.enable;
+        inherit (cfg) enable masApps casks;
 
         onActivation = {
           autoUpdate = true; # fetch the newest stable branch of Homebrew's git repo
@@ -28,11 +30,6 @@
           cleanup = "zap";
           extraFlags = ["--force-cleanup"];
         };
-
-        # Applications to install from Mac App Store using mas.
-        # For details, see https://github.com/mas-cli/mas
-        masApps = cfg.masApps;
-        casks = cfg.casks;
       };
     };
   };

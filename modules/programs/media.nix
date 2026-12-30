@@ -5,28 +5,28 @@
     config,
     ...
   }: let
-    shaders = "${pkgs.unstable.mpv-shim-default-shaders}/share/mpv-shim-default-shaders/shaders/";
+    shaders = "${pkgs.unstable.mpv-shim-default-shaders}/share/mpv-shim-default-shaders/shaders";
     profiles = {
       fsr = {
         name = "AMD FidelityFX Super Resolution";
         settings = {
-          glsl-shader = "${shaders}FSR.glsl";
+          glsl-shader = "${shaders}/FSR.glsl";
         };
       };
       cas = {
         name = "AMD FidelityFX Contrast Adaptive Sharpening";
         settings = {
-          glsl-shader = "${shaders}CAS-scaled.glsl";
+          glsl-shader = "${shaders}/CAS-scaled.glsl";
         };
       };
       fsr-cas = {
         name = "AMD FidelityFX Super Resolution + Contrast Adaptive Sharpening";
         settings = {
           glsl-shaders = [
-            "${shaders}FSR.glsl"
+            "${shaders}/FSR.glsl"
           ];
           glsl-shaders-append = [
-            "${shaders}CAS-scaled.glsl"
+            "${shaders}/CAS-scaled.glsl"
           ];
         };
       };
@@ -36,11 +36,11 @@
           dscale = "mitchell";
           cscale = "mitchell";
           glsl-shaders = [
-            "${shaders}FSRCNNX_x2_16-0-4-1.glsl"
+            "${shaders}/FSRCNNX_x2_16-0-4-1.glsl"
           ];
           glsl-shaders-append = [
-            "${shaders}SSimDownscaler.glsl"
-            "${shaders}KrigBilateral.glsl"
+            "${shaders}/SSimDownscaler.glsl"
+            "${shaders}/KrigBilateral.glsl"
           ];
         };
       };
@@ -50,11 +50,11 @@
           dscale = "mitchell";
           cscale = "mitchell";
           glsl-shaders = [
-            "${shaders}FSRCNNX_x2_8-0-4-1.glsl"
+            "${shaders}/FSRCNNX_x2_8-0-4-1.glsl"
           ];
           glsl-shaders-append = [
-            "${shaders}SSimDownscaler.glsl"
-            "${shaders}KrigBilateral.glsl"
+            "${shaders}/SSimDownscaler.glsl"
+            "${shaders}/KrigBilateral.glsl"
           ];
         };
       };
@@ -64,11 +64,11 @@
           dscale = "mitchell";
           cscale = "mitchell";
           glsl-shaders = [
-            "${shaders}nnedi3-nns64-win8x6.hook"
+            "${shaders}/nnedi3-nns64-win8x6.hook"
           ];
           glsl-shaders-append = [
-            "${shaders}SSimDownscaler.glsl"
-            "${shaders}KrigBilateral.glsl"
+            "${shaders}/SSimDownscaler.glsl"
+            "${shaders}/KrigBilateral.glsl"
           ];
         };
       };
@@ -78,11 +78,11 @@
           dscale = "mitchell";
           cscale = "mitchell";
           glsl-shaders = [
-            "${shaders}nnedi3-nns128-win8x6.hook"
+            "${shaders}/nnedi3-nns128-win8x6.hook"
           ];
           glsl-shaders-append = [
-            "${shaders}SSimDownscaler.glsl"
-            "${shaders}KrigBilateral.glsl"
+            "${shaders}/SSimDownscaler.glsl"
+            "${shaders}/KrigBilateral.glsl"
           ];
         };
       };
@@ -90,14 +90,14 @@
         name = "Anime4K A (HQ) - For Very Blurry/Compressed";
         settings = {
           glsl-shaders = [
-            "${shaders}Anime4K_Clamp_Highlights.glsl"
+            "${shaders}/Anime4K_Clamp_Highlights.glsl"
           ];
           glsl-shaders-append = [
-            "${shaders}Anime4K_Restore_CNN_VL.glsl"
-            "${shaders}Anime4K_Upscale_CNN_x2_VL.glsl"
-            "${shaders}Anime4K_AutoDownscalePre_x2.glsl"
-            "${shaders}Anime4K_AutoDownscalePre_x4.glsl"
-            "${shaders}Anime4K_Upscale_CNN_x2_M.glsl"
+            "${shaders}/Anime4K_Restore_CNN_VL.glsl"
+            "${shaders}/Anime4K_Upscale_CNN_x2_VL.glsl"
+            "${shaders}/Anime4K_AutoDownscalePre_x2.glsl"
+            "${shaders}/Anime4K_AutoDownscalePre_x4.glsl"
+            "${shaders}/Anime4K_Upscale_CNN_x2_M.glsl"
           ];
         };
       };
@@ -105,15 +105,15 @@
         name = "Anime4K B (HQ) - For Blurry/Ringing";
         settings = {
           glsl-shaders = [
-            "${shaders}Anime4K_Clamp_Highlights.glsl"
+            "${shaders}/Anime4K_Clamp_Highlights.glsl"
           ];
           glsl-shaders-append = [
-            "${shaders}CAS-scaled.glsl"
-            "${shaders}Anime4K_Restore_CNN_Soft_VL.glsl"
-            "${shaders}Anime4K_Upscale_CNN_x2_VL.glsl"
-            "${shaders}Anime4K_AutoDownscalePre_x2.glsl"
-            "${shaders}Anime4K_AutoDownscalePre_x4.glsl"
-            "${shaders}Anime4K_Upscale_CNN_x2_M.glsl"
+            "${shaders}/CAS-scaled.glsl"
+            "${shaders}/Anime4K_Restore_CNN_Soft_VL.glsl"
+            "${shaders}/Anime4K_Upscale_CNN_x2_VL.glsl"
+            "${shaders}/Anime4K_AutoDownscalePre_x2.glsl"
+            "${shaders}/Anime4K_AutoDownscalePre_x4.glsl"
+            "${shaders}/Anime4K_Upscale_CNN_x2_M.glsl"
           ];
         };
       };
@@ -121,13 +121,13 @@
         name = "Anime4K C (HQ) - For Crisp/Sharp";
         settings = {
           glsl-shaders = [
-            "${shaders}Anime4K_Clamp_Highlights.glsl"
+            "${shaders}/Anime4K_Clamp_Highlights.glsl"
           ];
           glsl-shaders-append = [
-            "${shaders}Anime4K_Upscale_Denoise_CNN_x2_VL.glsl"
-            "${shaders}Anime4K_AutoDownscalePre_x2.glsl"
-            "${shaders}Anime4K_AutoDownscalePre_x4.glsl"
-            "${shaders}Anime4K_Upscale_CNN_x2_M.glsl"
+            "${shaders}/Anime4K_Upscale_Denoise_CNN_x2_VL.glsl"
+            "${shaders}/Anime4K_AutoDownscalePre_x2.glsl"
+            "${shaders}/Anime4K_AutoDownscalePre_x4.glsl"
+            "${shaders}/Anime4K_Upscale_CNN_x2_M.glsl"
           ];
         };
       };
@@ -135,16 +135,16 @@
         name = "Anime4K AA (HQ) - For Very Blurry/Compressed";
         settings = {
           glsl-shaders = [
-            "${shaders}Anime4K_Clamp_Highlights.glsl"
+            "${shaders}/Anime4K_Clamp_Highlights.glsl"
           ];
           glsl-shaders-append = [
-            "${shaders}CAS-scaled.glsl"
-            "${shaders}Anime4K_Restore_CNN_VL.glsl"
-            "${shaders}Anime4K_Upscale_CNN_x2_VL.glsl"
-            "${shaders}Anime4K_AutoDownscalePre_x2.glsl"
-            "${shaders}Anime4K_AutoDownscalePre_x4.glsl"
-            "${shaders}Anime4K_Restore_CNN_M.glsl"
-            "${shaders}Anime4K_Upscale_CNN_x2_M.glsl"
+            "${shaders}/CAS-scaled.glsl"
+            "${shaders}/Anime4K_Restore_CNN_VL.glsl"
+            "${shaders}/Anime4K_Upscale_CNN_x2_VL.glsl"
+            "${shaders}/Anime4K_AutoDownscalePre_x2.glsl"
+            "${shaders}/Anime4K_AutoDownscalePre_x4.glsl"
+            "${shaders}/Anime4K_Restore_CNN_M.glsl"
+            "${shaders}/Anime4K_Upscale_CNN_x2_M.glsl"
           ];
         };
       };
@@ -152,15 +152,15 @@
         name = "Anime4K BB (HQ) - For Blurry/Ringing";
         settings = {
           glsl-shaders = [
-            "${shaders}Anime4K_Clamp_Highlights.glsl"
+            "${shaders}/Anime4K_Clamp_Highlights.glsl"
           ];
           glsl-shaders-append = [
-            "${shaders}Anime4K_Restore_CNN_Soft_VL.glsl"
-            "${shaders}Anime4K_Upscale_CNN_x2_VL.glsl"
-            "${shaders}Anime4K_AutoDownscalePre_x2.glsl"
-            "${shaders}Anime4K_AutoDownscalePre_x4.glsl"
-            "${shaders}Anime4K_Restore_CNN_Soft_M.glsl"
-            "${shaders}Anime4K_Upscale_CNN_x2_M.glsl"
+            "${shaders}/Anime4K_Restore_CNN_Soft_VL.glsl"
+            "${shaders}/Anime4K_Upscale_CNN_x2_VL.glsl"
+            "${shaders}/Anime4K_AutoDownscalePre_x2.glsl"
+            "${shaders}/Anime4K_AutoDownscalePre_x4.glsl"
+            "${shaders}/Anime4K_Restore_CNN_Soft_M.glsl"
+            "${shaders}/Anime4K_Upscale_CNN_x2_M.glsl"
           ];
         };
       };
@@ -168,14 +168,14 @@
         name = "Anime4K CA (HQ) - For Crisp/Sharp";
         settings = {
           glsl-shaders = [
-            "${shaders}Anime4K_Clamp_Highlights.glsl"
+            "${shaders}/Anime4K_Clamp_Highlights.glsl"
           ];
           glsl-shaders-append = [
-            "${shaders}Anime4K_Upscale_Denoise_CNN_x2_VL.glsl"
-            "${shaders}Anime4K_AutoDownscalePre_x2.glsl"
-            "${shaders}Anime4K_AutoDownscalePre_x4.glsl"
-            "${shaders}Anime4K_Restore_CNN_M.glsl"
-            "${shaders}Anime4K_Upscale_CNN_x2_M.glsl"
+            "${shaders}/Anime4K_Upscale_Denoise_CNN_x2_VL.glsl"
+            "${shaders}/Anime4K_AutoDownscalePre_x2.glsl"
+            "${shaders}/Anime4K_AutoDownscalePre_x4.glsl"
+            "${shaders}/Anime4K_Restore_CNN_M.glsl"
+            "${shaders}/Anime4K_Upscale_CNN_x2_M.glsl"
           ];
         };
       };
@@ -183,14 +183,14 @@
         name = "Anime4K A (Fast) - For Very Blurry/Compressed";
         settings = {
           glsl-shaders = [
-            "${shaders}Anime4K_Clamp_Highlights.glsl"
+            "${shaders}/Anime4K_Clamp_Highlights.glsl"
           ];
           glsl-shaders-append = [
-            "${shaders}Anime4K_Restore_CNN_M.glsl"
-            "${shaders}Anime4K_Upscale_CNN_x2_M.glsl"
-            "${shaders}Anime4K_AutoDownscalePre_x2.glsl"
-            "${shaders}Anime4K_AutoDownscalePre_x4.glsl"
-            "${shaders}Anime4K_Upscale_CNN_x2_S.glsl"
+            "${shaders}/Anime4K_Restore_CNN_M.glsl"
+            "${shaders}/Anime4K_Upscale_CNN_x2_M.glsl"
+            "${shaders}/Anime4K_AutoDownscalePre_x2.glsl"
+            "${shaders}/Anime4K_AutoDownscalePre_x4.glsl"
+            "${shaders}/Anime4K_Upscale_CNN_x2_S.glsl"
           ];
         };
       };
@@ -198,14 +198,14 @@
         name = "Anime4K B (Fast) - For Blurry/Ringing";
         settings = {
           glsl-shaders = [
-            "${shaders}Anime4K_Clamp_Highlights.glsl"
+            "${shaders}/Anime4K_Clamp_Highlights.glsl"
           ];
           glsl-shaders-append = [
-            "${shaders}Anime4K_Restore_CNN_Soft_M.glsl"
-            "${shaders}Anime4K_Upscale_CNN_x2_M.glsl"
-            "${shaders}Anime4K_AutoDownscalePre_x2.glsl"
-            "${shaders}Anime4K_AutoDownscalePre_x4.glsl"
-            "${shaders}Anime4K_Upscale_CNN_x2_S.glsl"
+            "${shaders}/Anime4K_Restore_CNN_Soft_M.glsl"
+            "${shaders}/Anime4K_Upscale_CNN_x2_M.glsl"
+            "${shaders}/Anime4K_AutoDownscalePre_x2.glsl"
+            "${shaders}/Anime4K_AutoDownscalePre_x4.glsl"
+            "${shaders}/Anime4K_Upscale_CNN_x2_S.glsl"
           ];
         };
       };
@@ -213,13 +213,13 @@
         name = "Anime4K C (Fast) - For Crisp/Sharp";
         settings = {
           glsl-shaders = [
-            "${shaders}Anime4K_Clamp_Highlights.glsl"
+            "${shaders}/Anime4K_Clamp_Highlights.glsl"
           ];
           glsl-shaders-append = [
-            "${shaders}Anime4K_Upscale_Denoise_CNN_x2_M.glsl"
-            "${shaders}Anime4K_AutoDownscalePre_x2.glsl"
-            "${shaders}Anime4K_AutoDownscalePre_x4.glsl"
-            "${shaders}Anime4K_Upscale_CNN_x2_S.glsl"
+            "${shaders}/Anime4K_Upscale_Denoise_CNN_x2_M.glsl"
+            "${shaders}/Anime4K_AutoDownscalePre_x2.glsl"
+            "${shaders}/Anime4K_AutoDownscalePre_x4.glsl"
+            "${shaders}/Anime4K_Upscale_CNN_x2_S.glsl"
           ];
         };
       };
@@ -227,15 +227,15 @@
         name = "Anime4K AA (Fast) - For Very Blurry/Compressed";
         settings = {
           glsl-shaders = [
-            "${shaders}Anime4K_Clamp_Highlights.glsl"
+            "${shaders}/Anime4K_Clamp_Highlights.glsl"
           ];
           glsl-shaders-append = [
-            "${shaders}Anime4K_Restore_CNN_M.glsl"
-            "${shaders}Anime4K_Upscale_CNN_x2_M.glsl"
-            "${shaders}Anime4K_AutoDownscalePre_x2.glsl"
-            "${shaders}Anime4K_AutoDownscalePre_x4.glsl"
-            "${shaders}Anime4K_Restore_CNN_S.glsl"
-            "${shaders}Anime4K_Upscale_CNN_x2_S.glsl"
+            "${shaders}/Anime4K_Restore_CNN_M.glsl"
+            "${shaders}/Anime4K_Upscale_CNN_x2_M.glsl"
+            "${shaders}/Anime4K_AutoDownscalePre_x2.glsl"
+            "${shaders}/Anime4K_AutoDownscalePre_x4.glsl"
+            "${shaders}/Anime4K_Restore_CNN_S.glsl"
+            "${shaders}/Anime4K_Upscale_CNN_x2_S.glsl"
           ];
         };
       };
@@ -243,15 +243,15 @@
         name = "Anime4K BB (Fast) - For Blurry/Ringing";
         settings = {
           glsl-shaders = [
-            "${shaders}Anime4K_Clamp_Highlights.glsl"
+            "${shaders}/Anime4K_Clamp_Highlights.glsl"
           ];
           glsl-shaders-append = [
-            "${shaders}Anime4K_Restore_CNN_Soft_M.glsl"
-            "${shaders}Anime4K_Upscale_CNN_x2_M.glsl"
-            "${shaders}Anime4K_AutoDownscalePre_x2.glsl"
-            "${shaders}Anime4K_AutoDownscalePre_x4.glsl"
-            "${shaders}Anime4K_Restore_CNN_Soft_S.glsl"
-            "${shaders}Anime4K_Upscale_CNN_x2_S.glsl"
+            "${shaders}/Anime4K_Restore_CNN_Soft_M.glsl"
+            "${shaders}/Anime4K_Upscale_CNN_x2_M.glsl"
+            "${shaders}/Anime4K_AutoDownscalePre_x2.glsl"
+            "${shaders}/Anime4K_AutoDownscalePre_x4.glsl"
+            "${shaders}/Anime4K_Restore_CNN_Soft_S.glsl"
+            "${shaders}/Anime4K_Upscale_CNN_x2_S.glsl"
           ];
         };
       };
@@ -259,14 +259,14 @@
         name = "Anime4K CA (Fast) - For Crisp/Sharp";
         settings = {
           glsl-shaders = [
-            "${shaders}Anime4K_Clamp_Highlights.glsl"
+            "${shaders}/Anime4K_Clamp_Highlights.glsl"
           ];
           glsl-shaders-append = [
-            "${shaders}Anime4K_Upscale_Denoise_CNN_x2_M.glsl"
-            "${shaders}Anime4K_AutoDownscalePre_x2.glsl"
-            "${shaders}Anime4K_AutoDownscalePre_x4.glsl"
-            "${shaders}Anime4K_Restore_CNN_S.glsl"
-            "${shaders}Anime4K_Upscale_CNN_x2_S.glsl"
+            "${shaders}/Anime4K_Upscale_Denoise_CNN_x2_M.glsl"
+            "${shaders}/Anime4K_AutoDownscalePre_x2.glsl"
+            "${shaders}/Anime4K_AutoDownscalePre_x4.glsl"
+            "${shaders}/Anime4K_Restore_CNN_S.glsl"
+            "${shaders}/Anime4K_Upscale_CNN_x2_S.glsl"
           ];
         };
       };

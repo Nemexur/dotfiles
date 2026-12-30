@@ -17,17 +17,11 @@ check:
 fmt:
     nix shell nixpkgs#nixfmt --command bash -c 'find . -name "*.nix" -not -path "./.git/*" -print0 | xargs -0 nixfmt'
 
-# Update all flake inputs.
-update:
+# Regenerate tack inputs.
+write-lock:
     #!/usr/bin/env nu
     let token = gh auth token | str trim -c '"';
-    nix flake update --option access-tokens github.com=($token)
-
-# Regenerate flake.nix from module-declared flake inputs.
-write-flake:
-    #!/usr/bin/env nu
-    let token = gh auth token | str trim -c '"';
-    nix run ".#write-flake" --option access-tokens github.com=($token)
+    nix run ".#write-lock" --option access-tokens github.com=($token)
 
 # Build a NixOS configuration without activating it.
 build-nixos host="luffy":

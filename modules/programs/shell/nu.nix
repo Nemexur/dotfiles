@@ -75,7 +75,7 @@
         }
       );
     sockets = pkgs.writeTextDir "sockets.nu" ''
-      def in [--abbreviate-java-class-paths (-j)] {
+      export def main [--abbreviate-java-class-paths (-j)] {
         let input = (^lsof +c 0xFFFF -i -n -P)
 
         let header = (
@@ -112,12 +112,12 @@
           }
       }
 
-      def 'java-cmd classpath' [] {
+      export def 'java-cmd classpath' [] {
         str replace --regex '.* -classpath +(.+\.jar) +.*' '$1'
         | split row ':'
       }
 
-      def 'java-cmd abbreviate-classpath' [] {
+      export def 'java-cmd abbreviate-classpath' [] {
         str replace --regex '[^ ]*\.jar' '*.jar'
       }
     '';

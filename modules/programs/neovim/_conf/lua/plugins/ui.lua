@@ -25,12 +25,14 @@ return {
                     input = {
                         keys = {
                             ["<C-y>"] = { "confirm", mode = { "n", "i" } },
-                            ["<a-g>"] = { "toggle_ignored", mode = { "i", "n" } },
+                            ["<C-o>"] = { "toggle_ignored", mode = { "i", "n" } },
+                            ["<C-m>"] = { "toggle_maximize", mode = { "i", "n" } },
+                            ["<C-e>"] = { "toggle_preview", mode = { "i", "n" } },
                         },
                     },
                     list = {
                         keys = {
-                            ["<a-g>"] = "toggle_ignored",
+                            ["<C-o>"] = "toggle_ignored",
                         },
                     },
                 },
@@ -591,7 +593,7 @@ return {
                 { "<leader>o", group = "[O]bsidian", icon = "" },
                 { "<leader>r", group = "[R]eplace", icon = "" },
                 { "<leader>t", group = "[T]ab", icon = "" },
-                { "<leader>b", group = "[B]uffers", icon = "" },
+                { "<leader>b", group = "[B]buffers", icon = "" },
                 { "<leader>x", group = "E[x]tra", icon = "" },
                 { "<leader>g", group = "[G]it", icon = "" },
                 { "<leader>gh", group = "Signs", icon = "" },
@@ -609,7 +611,7 @@ return {
                 { "<leader>bp", "<cmd>bprevious<cr>", desc = "Previous", mode = "n" },
                 { "<leader>bn", "<cmd>bnext<cr>", desc = "Next", mode = "n" },
                 { "<leader>bW", "<cmd>noautocmd w<cr>", desc = "Save without formatting (noautocmd)", mode = "n" },
-                { "<leader>bq", "<cmd>bd<cr>", desc = "[Q]uit [B]uffer", mode = "n" },
+                { "<leader>bq", "<cmd>bd<cr>", desc = "[Q]uit [B]buffer", mode = "n" },
                 { "<leader>ut", "<cmd>tabclose<cr>", desc = "Tab Close" },
             },
         },
@@ -636,7 +638,7 @@ return {
             {
                 "<leader>rb",
                 "<cmd>lua require('spectre').open_file_search()<cr>",
-                desc = "[R]eplace [B]uffer",
+                desc = "[R]eplace [B]buffer",
             },
         },
     },

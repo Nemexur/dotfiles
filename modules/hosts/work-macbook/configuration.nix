@@ -10,6 +10,7 @@
       [
         # Minimal
         nix
+        ncro
         agenix
         home-manager
         systemPackages

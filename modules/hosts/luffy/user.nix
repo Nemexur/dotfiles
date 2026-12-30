@@ -1,11 +1,16 @@
-{inputs, ...}: {
+{
+  self,
+  inputs,
+  ...
+}: {
   flake.modules.nixos.luffy = {
     lib,
     config,
     ...
   }: {
-    imports = with inputs.self.modules.nixos; [
-      nemexur
+    imports = [
+      inputs.self.modules.nixos.nemexur
+      (self.factory.shell.nushell "nemexur")
     ];
 
     users.users.nemexur = {
@@ -21,6 +26,11 @@
 
       imports = with inputs.self.modules.homeManager;
         [
+          # Secrets
+          agenix
+          age-rekey
+          luffy-secret
+
           # System
           gaming
           networkmanager
@@ -29,6 +39,7 @@
           chromium
           firefox
           zen-browser
+          qutebrowser
 
           # Programs
           niri
@@ -49,6 +60,7 @@
           zsh
 
           # AI
+          ai-tools
           claude-code
           opencode
           pi-coding-agent
@@ -65,11 +77,6 @@
 
           # Settings
           xdg
-
-          # Secrets
-          agenix
-          age-rekey
-          luffy-secret
         ]
         ++ (with inputs.self.modules.generic; [
           systemConstants

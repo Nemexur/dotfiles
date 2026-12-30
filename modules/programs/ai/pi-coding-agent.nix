@@ -6,6 +6,8 @@
   }: let
     configDir = "${config.xdg.configHome}/pi/agent";
   in {
+    home.sessionVariables.PONYTAIL_HIDE_STATUS = "true";
+
     programs.npm.enable = true;
     programs.pi-coding-agent = {
       inherit configDir;
@@ -16,9 +18,9 @@
       settings = {
         "$schema" = "https://pi.dev/schemas/settings.schema.json";
         packages = [
-          "npm:@tintinweb/pi-subagents"
           "npm:pi-web-access"
-          "npm:pi-observational-memory"
+          "npm:billion-context"
+          "npm:@tintinweb/pi-subagents"
           "npm:@juicesharp/rpiv-ask-user-question"
           "npm:@juicesharp/rpiv-todo"
           "npm:@juicesharp/rpiv-btw"
@@ -28,27 +30,13 @@
           "npm:@dietrichgebert/ponytail"
           "npm:pi-vim-editor"
         ];
+        defaultTools = ["+codemode"];
         defaultProvider = "openai-codex";
         defaultModel = "gpt-6-luna";
         defaultThinkingLevel = "medium";
         theme = "dark";
         quietStartup = true;
         treeFilterMode = "user-only";
-        observational-memory = {
-          observeAfterTokens = 10000;
-          reflectAfterTokens = 20000;
-          compactAfterTokens = 81000;
-          observationsPoolMaxTokens = 20000;
-          observationsPoolTargetTokens = 10000;
-          agentMaxTurns = 16;
-          model = {
-            provider = "openai-codex";
-            id = "gpt-5.6-luna";
-            thinking = "low";
-          };
-          passive = false;
-          debugLog = false;
-        };
         hideThinkingBlock = false;
         notices = {
           cacheMisses = true;
@@ -59,40 +47,54 @@
       };
     };
     home.file = let
+      homeDir = config.home.homeDirectory;
       configPath = "${configDir}/extensions/pi-permission-system/config.json";
       jsonFormat = pkgs.formats.json {};
       path = "pi-coding-agent-permission-system.json";
       policy = {
-        "$schema" = "https://raw.githubusercontent.com/gotgenes/pi-permission-system/main/schemas/permissions.schema.json";
-        debugLog = false;
-        permissionReviewLog = true;
-        piInfrastructureReadPaths = [];
+        "$schema" = "https://raw.githubusercontent.com/gotgenes/pi-packages/main/packages/pi-permission-system/schemas/permissions.schema.json";
         permission = {
-          "*" = "allow";
+          "*" = "ask";
           read = "allow";
-          write = "ask";
-          edit = "ask";
+          write = "allow";
+          edit = "allow";
+          todo = "allow";
           path = {
             "*" = "allow";
+            "*.agekey" = "deny";
             "*.env" = "deny";
             "*.env.*" = "deny";
           };
           bash = {
-            "*" = "ask";
+            "*" = "allow";
+            "bash -c *" = "deny";
+            "zsh -c *" = "deny";
+            "sh -c *" = "deny";
+            "nu -c *" = "deny";
             "rm -rf *" = "deny";
-            "sudo *" = "ask";
+            "parallel *" = "deny";
+            "sudo *" = "deny";
           };
-          mcp.mcp_status = "allow";
-          skill."*" = "ask";
-          external_directory = "ask";
+          mcp."*" = "allow";
+          skill."*" = "allow";
+          external_directory_read = {
+            "*" = "deny";
+            "/nix/store" = "allow";
+            "/nix/store/*" = "allow";
+            "${homeDir}/.cache" = "allow";
+            "${homeDir}/.cache/*" = "allow";
+            "${homeDir}/.agents/skills" = "allow";
+            "${homeDir}/.agents/skills/*" = "allow";
+          };
+          external_directory_write = {
+            "*" = "deny";
+            "${homeDir}/.agents/skills" = "allow";
+            "${homeDir}/.agents/skills/*" = "allow";
+          };
         };
       };
     in {
       "${configPath}".source = jsonFormat.generate path policy;
-    };
-
-    home.sessionVariables = {
-      PONYTAIL_HIDE_STATUS = "true";
     };
   };
 }

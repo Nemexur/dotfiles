@@ -5,7 +5,7 @@
     pkgs,
     ...
   }: let
-    tmuxPlugins = pkgs.tmuxPlugins;
+    inherit (pkgs) tmuxPlugins;
     colors = ''
       thm_logo="#4c4f69"
       thm_bg="#dce0e8"

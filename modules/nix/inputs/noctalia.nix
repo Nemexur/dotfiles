@@ -1,24 +1,20 @@
 {inputs, ...}: {
   flake-file = {
     inputs = {
-      noctalia = {
+      noctalia-shell = {
         url = "github:noctalia-dev/noctalia";
-        inputs.nixpkgs.follows = "nixpkgs-unstable";
+        group = "noctalia";
       };
       noctalia-greeter = {
         url = "github:noctalia-dev/noctalia-greeter";
-        inputs.nixpkgs.follows = "nixpkgs-unstable";
+        group = "noctalia";
       };
-    };
-    nixConfig = {
-      extra-substituters = ["https://noctalia.cachix.org"];
-      extra-trusted-public-keys = ["noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="];
     };
   };
 
   flake.modules.homeManager.noctalia = {
     imports = [
-      inputs.noctalia.homeModules.default
+      inputs.noctalia-shell.homeModules.default
     ];
   };
 }

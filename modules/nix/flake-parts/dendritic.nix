@@ -1,34 +1,56 @@
-{inputs, ...}: {
-  # setup of tools for dendritic pattern
+{
+  inputs,
+  config,
+  ...
+}: {
+  flake-file = {
+    inputs = {
+      flake-compat = {
+        url = "github:nixos/flake-compat";
+        group = "core";
+      };
+      flake-parts = {
+        url = "github:hercules-ci/flake-parts";
+        group = "core";
+      };
+      flake-file = {
+        url = "github:denful/flake-file";
+        group = "core";
+      };
+      import-tree = {
+        url = "github:denful/import-tree";
+        group = "core";
+      };
+      tack = {
+        url = "github:manic-systems/tack";
+        group = "core";
+      };
+      systems = {
+        url = "github:nix-systems/default";
+        group = "core";
+      };
+    };
 
-  # Simplify Nix Flakes with the module system
-  # https://github.com/hercules-ci/flake-parts
-
-  # Generate flake.nix from module options.
-  # https://github.com/vic/flake-file
-
-  # Import all nix files in a directory tree.
-  # https://github.com/vic/import-tree
-
-  flake-file.inputs = {
-    flake-parts.url = "github:hercules-ci/flake-parts";
-    flake-file.url = "github:denful/flake-file";
-    import-tree.url = "github:denful/import-tree";
+    tack = {
+      package = pkgs: inputs.tack.packages.${pkgs.stdenv.hostPlatform.system}.default;
+      allFollow = {
+        flake-compat = "flake-compat";
+        flake-parts = "flake-parts";
+        systems = "systems";
+      };
+    };
   };
 
   imports = [
     inputs.flake-parts.flakeModules.modules
-    inputs.flake-file.flakeModules.default
+    inputs.flake-file.flakeModules.tack
   ];
 
-  # import all modules recursively with import-tree
-  flake-file.outputs = ''
-    inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules)
-  '';
+  systems = import inputs.systems;
 
-  # set flake.systems
-  systems = [
-    "aarch64-darwin"
-    "x86_64-linux"
-  ];
+  perSystem = {pkgs, ...}: {
+    checks.check-tack = config.flake-file.check-tack pkgs;
+    packages.write-tack = config.flake-file.apps.write-tack pkgs;
+    packages.write-lock = config.flake-file.apps.write-lock pkgs;
+  };
 }

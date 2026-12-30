@@ -4,7 +4,10 @@
   ...
 }: {
   flake-file.inputs = {
-    pkgs-by-name-for-flake-parts.url = "github:drupol/pkgs-by-name-for-flake-parts";
+    pkgs-by-name-for-flake-parts = {
+      url = "github:drupol/pkgs-by-name-for-flake-parts";
+      group = "pkgs";
+    };
     packages = {
       url = "path:./packages";
       flake = false;

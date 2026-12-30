@@ -1,4 +1,8 @@
-{inputs, ...}: {
+{
+  self,
+  inputs,
+  ...
+}: {
   flake.modules.darwin.work-macbook = {
     lib,
     pkgs,
@@ -7,16 +11,8 @@
   }: {
     imports = [
       inputs.self.modules.darwin."a.n.milogradskiy"
+      (self.factory.shell.nushell "a.n.milogradskiy")
     ];
-
-    # Set nu as a default shell: https://wiki.nixos.org/wiki/Nushell
-    environment.systemPackages = [pkgs.unstable.nushell];
-    programs.bash.interactiveShellInit = ''
-      if ! [ "$TERM" = "dumb" ] && [ -z "$BASH_EXECUTION_STRING" ]; then
-        exec nu --experimental-options "native-clip,dc-glob"
-      fi
-    '';
-    users.users."a.n.milogradskiy".shell = lib.mkForce pkgs.bashInteractive;
 
     home-manager.users."a.n.milogradskiy" = {
       imports = with inputs.self.modules.homeManager;

@@ -6,10 +6,18 @@
     backupFileExtension = "home-manager.backup";
   };
 in {
-  flake-file.inputs = {
-    home-manager = {
-      url = "github:nix-community/home-manager/release-26.11";
-      inputs.nixpkgs.follows = "nixpkgs";
+  flake-file = {
+    inputs = {
+      home-manager = {
+        url = "github:nix-community/home-manager/release-26.11";
+        inputs.nixpkgs.follows = "nixpkgs";
+      };
+    };
+
+    tack = {
+      allFollow = {
+        home-manager = "home-manager";
+      };
     };
   };
 

@@ -25,7 +25,6 @@
         gnome-initial-setup
         gnome-maps
         gnome-music
-        gnome-photos
         gnome-shell-extensions
         gnome-terminal
         gnome-tour

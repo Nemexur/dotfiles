@@ -14,7 +14,7 @@
           ++ lib.optionals isAdmin ["wheel"];
         shell = pkgs.zsh;
       };
-      environment.shells = with pkgs; [bashInteractive zsh pkgs.unstable.nushell];
+      environment.shells = with pkgs; [bashInteractive zsh];
 
       home-manager.users."${username}" = {
         imports = [
@@ -33,7 +33,7 @@
         home = "/Users/${username}";
         shell = pkgs.zsh;
       };
-      environment.shells = with pkgs; [bashInteractive zsh pkgs.unstable.nushell];
+      environment.shells = with pkgs; [bashInteractive zsh];
 
       home-manager.users."${username}" = {
         imports = [
