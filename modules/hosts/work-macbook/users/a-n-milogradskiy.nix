@@ -3,12 +3,7 @@
   inputs,
   ...
 }: {
-  flake.modules.darwin.work-macbook = {
-    lib,
-    pkgs,
-    config,
-    ...
-  }: let
+  flake.modules.darwin.work-macbook = let
     username = "a.n.milogradskiy";
   in {
     imports = [

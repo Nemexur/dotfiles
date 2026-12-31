@@ -3,11 +3,7 @@
   inputs,
   ...
 }: {
-  flake.modules.nixos.luffy = {
-    lib,
-    config,
-    ...
-  }: let
+  flake.modules.nixos.luffy = {config, ...}: let
     username = "nemexur";
   in {
     imports = [
