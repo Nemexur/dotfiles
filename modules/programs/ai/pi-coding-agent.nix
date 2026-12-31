@@ -58,6 +58,7 @@
           read = "allow";
           write = "allow";
           edit = "allow";
+          codemode = "allow";
           todo = "allow";
           path = {
             "*" = "allow";

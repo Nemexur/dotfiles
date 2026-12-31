@@ -22,5 +22,24 @@
     nixosConfigurations = config.flake.configurations.nixos;
     darwinConfigurations = config.flake.configurations.darwin;
     homeConfigurations = config.flake.configurations.homeManager;
+
+    checks =
+      {
+        nixos = config.flake.nixosConfigurations or {};
+        darwin = config.flake.darwinConfigurations or {};
+      }
+      |> lib.mapAttrsToList (
+        kind: configurations:
+          lib.mapAttrsToList (
+            name: host: {
+              ${host.config.nixpkgs.hostPlatform.system} = {
+                "configurations:${kind}:${name}" = host.config.system.build.toplevel;
+              };
+            }
+          )
+          configurations
+      )
+      |> lib.concatLists
+      |> lib.mkMerge;
   };
 }

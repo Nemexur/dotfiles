@@ -9,7 +9,7 @@
     };
   };
 
-  flake.modules.homeManager.luffy-secret = {
+  flake.modules.homeManager.luffy = {
     lib,
     config,
     ...

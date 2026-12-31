@@ -4,7 +4,9 @@ let
     masterIdentities = lib.mkDefault [
       {
         identity = ../../secrets/yubikey-identity.pub;
-        pubkey = lib.removeSuffix "\n" (builtins.readFile ../../secrets/yubikey-identity-recipient.pub);
+        pubkey =
+          builtins.readFile ../../secrets/yubikey-identity-recipient.pub
+          |> lib.removeSuffix "\n";
       }
     ];
     extraEncryptionPubkeys = lib.mkDefault [../../secrets/recovery-recipient.pub];

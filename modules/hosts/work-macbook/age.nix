@@ -9,7 +9,7 @@
     };
   };
 
-  flake.modules.homeManager.work-macbook-secret = {
+  flake.modules.homeManager.work-macbook = {
     lib,
     config,
     ...

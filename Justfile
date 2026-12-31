@@ -9,8 +9,6 @@ default:
 # Run this flake's checks.
 check:
     nix flake check
-    nix eval .#nixosConfigurations.luffy.config.system.build.toplevel.drvPath
-    nix eval .#darwinConfigurations.work-macbook.config.system.build.toplevel.drvPath
 
 # Format Nix files.
 fmt:
@@ -18,9 +16,7 @@ fmt:
 
 # Regenerate tack inputs.
 write-lock:
-    #!/usr/bin/env nu
-    let token = gh auth token | str trim -c '"';
-    nix run ".#write-lock" --option access-tokens github.com=($token)
+    bash -c 'nix run ".#write-lock" --option access-tokens github.com=$(gh auth token) -- no-update || true'
 
 # Build a NixOS configuration without activating it.
 build-nixos host="luffy":
